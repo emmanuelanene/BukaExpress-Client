@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<!--
+<meta charset="utf-8" /> → sets the character encoding so your text displays correctly.
+
+<link rel="icon" ... /> → favicon for the browser tab. %PUBLIC_URL% is replaced by CRA with the actual public folder path during build.
+
+<meta name="viewport" content="width=device-width, initial-scale=1" /> → ensures your app is responsive on mobile devices.
+
+<meta name="theme-color" content="#000000" /> → sets the browser toolbar color on mobile.
+
+<meta name="description" ... /> → SEO description.
+
+<link rel="apple-touch-icon" ... /> → icon when users add the app to an iOS home screen.
+
+<link rel="manifest" ... /> → connects the PWA manifest (manifest.json) for app-like behavior.
+
+<title>React App</title> → sets the browser tab title.
+-->
+    <meta charset="utf-8" />
+<!--
+%PUBLIC_URL% is a placeholder
+Anywhere you see %PUBLIC_URL% in index.html or other files in the public folder, CRA replaces it automatically during build.
+It points to the root URL of the public folder.
+you didn’t set it up yourself; it’s part of Create React App (CRA) by default.
+
+2️⃣ Why it exists
+    The public folder is not processed by Webpack (CRA’s bundler).
+    Files in public are served as-is.
+    %PUBLIC_URL% lets you reference them correctly, no matter if the app is running on / locally or on some subpath in production (like /my-app/).
+
+QUESTION:
+Does this only apply to the public folder or others too? What if I was in the src folder
+
+ANSWER
+1️⃣ %PUBLIC_URL% only applies to the public folder
+    CRA only replaces %PUBLIC_URL% in files served from public (like index.html, manifest.json, or other static files).
+    Its purpose is to reference files that are not processed by Webpack and live in public.
+    Example:
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+
+    favicon.ico is in public → CRA replaces %PUBLIC_URL% correctly.
+
+2️⃣ Files in src are handled differently
+    Everything in src is processed by Webpack.
+    You cannot use %PUBLIC_URL% for files in src. Instead, you import them.
+
+    Example:
+    import logo from './logo.png'; // file in src folder
+
+    function App() {
+      return <img src={logo} alt="Logo" />;
+    }
+
+    Webpack bundles the image and gives it a correct path automatically.
+    You don’t need %PUBLIC_URL% here — Webpack takes care of it.
+-->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using creaßßte-react-app"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+
+
+<!--
+Question
+So by default once we add a link of rel - manifest, the html page will look into the json of the manifest file and use all of the defined parameters
+
+
+ChatGPT said:
+Exactly — that’s the basic idea ✅
+
+Question
+For each of the key parameters in the manufest.json, are their names constant? "short_name" "name" "icpns"...
+
+ChatGPT said:
+Yes — the key names in manifest.json are standardized. You must use the exact names like short_name, name, icons, start_url, display, theme_color, background_color for them to be recognized by browsers and devices.
+-->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <title>React App</title>
+  </head>
+
+  <body>
+    <!--
+    <noscript> → message shown if the user’s browser has JavaScript disabled.
+
+    <div id="root"></div> → the mount point for React. React injects all your components inside this div.
+    -->
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
